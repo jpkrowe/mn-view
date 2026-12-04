@@ -44,7 +44,9 @@ def find_blender(explicit: str | None) -> str:
             glob.glob("/Applications/Blender*.app/Contents/MacOS/Blender")
         )
         candidates += sorted(
-            glob.glob(str(Path.home() / "Applications/Blender*.app/Contents/MacOS/Blender"))
+            glob.glob(
+                str(Path.home() / "Applications/Blender*.app/Contents/MacOS/Blender")
+            )
         )
     elif system == "Windows":
         candidates += sorted(
@@ -61,7 +63,8 @@ def find_blender(explicit: str | None) -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser(
-        prog="mn-view", description="Open molecular files in Blender with Molecular Nodes."
+        prog="mn-view",
+        description="Open molecular files in Blender with Molecular Nodes.",
     )
     p.add_argument("topology", help="structure or MD topology file")
     p.add_argument("trajectory", nargs="*", help="trajectory file(s), chained in order")
@@ -69,9 +72,14 @@ def main() -> None:
     p.add_argument("--select", help="MDAnalysis selection the style is applied to")
     p.add_argument("--hide", help="MDAnalysis selection hidden from every style")
     p.add_argument("--blender", help="path to the Blender executable")
-    p.add_argument("--source", help="load MN from this repo checkout, not the extension")
     p.add_argument(
-        "-w", "--wait", action="store_true", help="stay attached and show Blender's output"
+        "--source", help="load MN from this repo checkout, not the extension"
+    )
+    p.add_argument(
+        "-w",
+        "--wait",
+        action="store_true",
+        help="stay attached and show Blender's output",
     )
     a = p.parse_args()
 
